@@ -10,6 +10,7 @@ service:
   # type can be null, ClusterIP, headless, NodePort, or LoadBalancer
   type: null
   additionalAnnotations: {}
+  clusterIP: null
   # If service type is LoadBalancer, specify the source IP ranges to whitelist
   # loadBalancerSourceRanges:
   #   - 10.0.0.0/8
