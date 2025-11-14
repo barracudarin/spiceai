@@ -79,3 +79,13 @@ app.kubernetes.io/name: {{ include "spiceai.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 {{- end }}
+
+{{/*
+Renders a yaml array of all provided command flags
+*/}}
+{{- define "spiceai.commandFlags" }}
+{{- range $flag, $val := .Values.commandFlags }}
+- "--{{ $flag }}"
+- {{ (quote $val) }}
+{{- end }}
+{{- end }}

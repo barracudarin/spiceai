@@ -18,6 +18,15 @@ service:
   # selector:
   #   custom-selector: value
 
+# main entrypoint for the spice container
+commandEntrypoint: "/usr/local/bin/spiced"
+# a map of command flags to send to the `spiced` agent
+commandFlags:
+  http: "0.0.0.0:8090"
+  metrics: "0.0.0.0:9090"
+  flight: "0.0.0.0:50051"
+  open_telemetry: "0.0.0.0:50052"
+
 serviceAccount:
   # Specifies whether a ServiceAccount should be created
   create: false
