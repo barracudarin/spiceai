@@ -7,7 +7,7 @@ image:
 replicaCount: 1
 
 service:
-  # type can be null, ClusterIP, NodePort, or LoadBalancer
+  # type can be null, ClusterIP, headless, NodePort, or LoadBalancer
   type: null
   additionalAnnotations: {}
   # If service type is LoadBalancer, specify the source IP ranges to whitelist
