@@ -53,7 +53,7 @@ spec:
           imagePullPolicy: Always
           workingDir: /app
           command:
-            {{ include "spiceai.commandFlags" . | fromYamlArray | prepend .Values.commandEntrypoint | toPrettyJson | nindent 12 }}
+            {{ (nindent 12 (toPrettyJson (prepend (fromYamlArray (include "spiceai.commandFlags" .)) .Values.commandEntrypoint))) }}
           env:
             {{- if .Values.additionalEnv }}
             {{- .Values.additionalEnv | toYaml | nindent 12 }}
