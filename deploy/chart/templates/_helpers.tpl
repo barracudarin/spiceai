@@ -85,7 +85,9 @@ Renders a yaml array of all provided command flags
 */}}
 {{- define "spiceai.commandFlags" }}
 {{- range $flag, $val := .Values.commandFlags }}
-- "--{{ $flag }}"
+- "-{{- if (gt 1 (len $flag)) }}-{{- end }}{{ $flag }}"
+{{- if (not (has $val (list true false))) }}
 - {{ (quote $val) }}
+{{- end }}
 {{- end }}
 {{- end }}
