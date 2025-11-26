@@ -39,6 +39,18 @@ spec:
       {{- if .Values.tolerations }}
       tolerations: {{ toYaml .Values.tolerations | nindent 8 }}
       {{- end }}
+      {{- with .Values.networking.dns.policy }}
+      dnsPolicy: {{ . }}
+      {{- end }}
+      {{- with .Values.networking.dns.config }}
+      dnsConfig: {{ toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.networking.hostname }}
+      hostname: {{ . }}
+      {{- end }}
+      {{- with .Values.networking.subdomain }}
+      subdomain: {{ . }}
+      {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}

@@ -80,6 +80,13 @@ stateful:
   # Mount path in container
   mountPath: /data
 
+networking:
+  hostname: null
+  subdomain: null
+  dns:
+    policy: null
+    config: {}
+
 monitoring:
   podMonitor:
     enabled: false
